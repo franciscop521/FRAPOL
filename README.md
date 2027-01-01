@@ -1,4 +1,4 @@
 # FRAPOL
 Aplicación de Gestión Policial
 
-Versión publicada: 4.9.11
+Versión publicada: 4.9.12
