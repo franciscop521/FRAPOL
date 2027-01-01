@@ -557,7 +557,7 @@ const TRAM=new Set(["ant","bas","rcp","cfm","cpa","css","cons","fjg","ffa","hc2"
 
 /* Conjuntos de diligencias por tipo de hecho (para el atestado y las diligencias a prevención) */
 const PACKS=[
-["vgd","Violencia de género con detenido","cmp ide det cdr ant rds les vgd vgv rcp vpr op arm cmen cons dec jr cvl rem cie","presunto delito de violencia de género"],
+["vgd","Violencia de género con detenido","cmp ide det ant rds les vgd vgv rcp vpr op arm cmen cons dec jr cvl rem cie","presunto delito de violencia de género"],
 ["vgs","Violencia de género sin detenido","cmp ide vgd vgv les rcp vpr op arm cmen der jr cvl rem cie","presunto delito de violencia de género"],
 ["fal","Siniestro vial con fallecido","ini tra ide fid fjg fcj flc fpe ffa tes dan via rem cie","presunto delito contra la seguridad vial"],
 ["acc","Accidente de tráfico con lesionados","ini tra ide les dan tes via rem cie",""],
@@ -1190,7 +1190,7 @@ DIL.push(
 ["vgr","Diligencia de constancia de la relación y de las medidas vigentes",k=>`${k.i}que entre [Víctima 1] y [Investigado 1] existe una relación de [matrimonio / pareja de hecho / noviazgo / expareja / familiar], [con / sin] convivencia; que en el domicilio [hay / no hay] menores presentes [nombres y edades]; y que, comprobados los sistemas policiales, [constan / no constan] órdenes de protección o de alejamiento vigentes [órgano, fecha y alcance].`]);
 INSBTN.splice(INSBTN.length-1,0,["asm","Aviso a servicios municipales"],["ccu","Cadena de custodia"],["tsp","Traspaso al cuerpo instructor"],["cya","Cierre y archivo"]);
 PACKS.forEach(p=>{if(p[0]=="vgd"||p[0]=="vgs")p[2]=p[2].replace("vgd ","vgd vgr ");if(p[0]=="men")p[2]=p[2].replace("men ","men dmen ")});
-PACKS.push(["dtn","Atestado por detención (delito general)","ini ide det cdr ant rds les ins ccu tes ofa dec jr rem cie",""],["pvt","Diligencias a prevención con traspaso","ini ide ins tes ccu tsp cie",""]);
+PACKS.push(["dtn","Atestado por detención (delito general)","ini ide det ant rds les ins ccu tes ofa dec jr rem cie",""],["pvt","Diligencias a prevención con traspaso","ini ide ins tes ccu tsp cie",""]);
 ESC.forEach(e=>{const p=PACKS.find(x=>x[1]==e[0]);if(p)e[1]=p[2]});PACKS.slice(-2).forEach(p=>ESC.push([p[1],p[2]]));
 
 /* ---- Actas: ITV extraordinaria, abandono y actas administrativas ---- */
@@ -1221,7 +1221,7 @@ KB.push(
 (()=>{const e=KB.find(x=>x.t=="Abandono del lugar del accidente");if(e&&!/CODIPOL/.test(e.b))e.b+="\nReferencia CODIPOL: Reglamento General de Circulación, art. 129 (abandono del lugar y omisión del deber de socorro): atestado por fuga."})();
 
 /* ---- Versión, icono y espacio de almacenamiento ---- */
-const APPV="4.9.9";
+const APPV="4.9.10";
 (()=>{try{const l=document.createElement("link");l.rel="icon";l.href=LOGO;document.head.appendChild(l)}catch(e){}})();
 async function storeInfo(){const el=$("stInfo");if(!el)return;let t=`${VAULT.d.filter(r=>!r.sim&&!r.par).length} registro(s) (${VAULT.d.filter(r=>r.anon&&!r.sim).length} ya limpios) · FRAPOL v${APPV}`;
  try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate(),mb=x=>(x/1048576).toFixed(1).replace(".",",");t=`Espacio usado en este navegador: ${mb(e.usage||0)} MB de ${mb(e.quota||0)} MB disponibles · `+t;
@@ -2375,7 +2375,7 @@ DIL.push(
 ["lev","Diligencia de levantamiento de la inmovilización o del depósito",()=>`${DJ()}, comprobado que han cesado las causas que la motivaron, se levanta la [inmovilización / medida de depósito] del vehículo matrícula ${fMat()}, acordada en [acta o atestado y fecha]. Motivo del levantamiento: [conductor habilitado / seguro acreditado / ITV en vigor / reparación]. Se hace cargo del vehículo [nombre y apellidos], con DNI [número] y permiso de conducción de la clase [clase], que firma el recibí.`],
 ["tgc","Diligencia de traspaso a la Guardia Civil con persona detenida",()=>`${DJ()} las presentes actuaciones se traspasan a la Guardia Civil de esta localidad, para su continuación y demás trámites. Las recibe el agente de dicho cuerpo con Tarjeta de Identificación Profesional [TIP], a cuya disposición queda la persona detenida [Detenido 1], con los efectos intervenidos [relación / ninguno] y la documentación siguiente: [diligencia de inicio, acta de información de derechos, hoja de cadena de custodia y parte médico].`]);
 Object.assign(FIRM3,{iav:"La persona denunciante",aje:"Enterado: la persona informada",lev:"Recibí: quien se hace cargo",tgc:"Recibí: Guardia Civil"});
-PACKS.push(["dgc","Detenido con traspaso a la Guardia Civil","ini ide det aje cdr ccu tgc cie",""],["dna","Denuncia de delito con autor desconocido","cmp iav ofa ins cie",""]);
+PACKS.push(["dgc","Detenido con traspaso a la Guardia Civil","ini ide det aje ccu tgc cie",""],["dna","Denuncia de delito con autor desconocido","cmp iav ofa ins cie",""]);
 PACKS.slice(-2).forEach(p=>ESC.push([p[1],p[2]]));
 
 /* ---- vados: cuadro completo de la Ordenanza de Utrera (BOP nº 15, de 20/01/2021), arts. 15, 17 y 18 ---- */
@@ -3385,7 +3385,7 @@ function semHtml(A,cur,sin){if(A.vacio&&!sin)return`<div class="sem">${["ARC","D
  const b=A.best,[c,l]=semK[b];return`<div class="sem">${["ARC","DIP","ACT","ATP"].map(k=>`<span class="${k==b?"on "+semK[k][0]:""}"><i></i>${semK[k][1]}</span>`).join("")}</div><div class="semr ${c}"><b>Sugerencia: ${E(A.lab||Object.fromEntries(TRI)[b])}</b><ul>${(A.R[b].length?A.R[b]:[TRIDESC[b]]).slice(0,3).map(x=>`<li>${E(x)}</li>`).join("")}</ul></div>${A.N.length?`<div class="semr"><b>Ten en cuenta</b><ul>${A.N.slice(0,3).map(x=>`<li>${E(x)}</li>`).join("")}</ul></div>`:""}${docCaso(A)}${b!="ATP"&&A.S.ATP>=3?'<p class="note">Hay elementos que podrían ser delictivos: compruébalo antes de archivar.</p>':""}`}
 /* diligencias y actas que encajan con lo escrito */
 const SUGA=[[/Siniestro|Tasa penal|Negativa|Alcohol/,["Acta de signos externos","Inmovilización de vehículo"]],[/Drogas/,["Intervención o aprehensión","Acta de signos externos"]],[/Patrimonio/,["Acta de inspección ocular","Entrega o depósito","Acta de ofrecimiento"]],[/Agresión|Violencia|Lesiones/,["Acta de ofrecimiento","Toma de declaración"]],[/Vehículo abandonado/,["Vehículo en estado"]],[/Reforma/,["Propuesta de ITV"]],[/Ruidos/,["Ruidos y molestias"]],[/Animales/,["Animales pot"]],[/Caída/,["Caída de persona"]],[/Detenido/,["Acta de información de derechos"]]];
-function addHtml(A){const o=own(),seen=new Set(CUR.dl.map(d=>d.k)),base={INF:["ide","fot","asm","bas"],SIN:["ide","bas","dan","tes","san","inm","fot"],DIP:["ide","ins","tes","ofa","fot","asm"],ACT:["ide","bas","fot","asm"],ATM:["ide","tes","fot","inm","ant"],ATP:["ide","ins","tes","ofa","efe","fot"]}[CUR.kind]||[],dl=[...new Set([...(A.D?A.D.dl.filter(k=>!(/^AT/.test(CUR.kind)&&AT_SKIP.has(k))):[]),...A.F.flatMap(f=>({"Patrimonio":["efe","ofa"],"Agresión":["ofa","les"],"Violencia de género o doméstica":["vgd","vpr","vgv"],"Menor":["cpa","cfm"],"Drogas":["ccu"],"Detenido":["det","cdr"],"Persona vulnerable":["vul","fam"]})[f]||[]),...base])].filter(k=>!seen.has(k)&&DIL.some(d=>d[0]==k)).slice(0,7);
+function addHtml(A){const o=own(),seen=new Set(CUR.dl.map(d=>d.k)),base={INF:["ide","fot","asm","bas"],SIN:["ide","bas","dan","tes","san","inm","fot"],DIP:["ide","ins","tes","ofa","fot","asm"],ACT:["ide","bas","fot","asm"],ATM:["ide","tes","fot","inm","ant"],ATP:["ide","ins","tes","ofa","efe","fot"]}[CUR.kind]||[],dl=[...new Set([...(A.D?A.D.dl.filter(k=>!(/^AT/.test(CUR.kind)&&AT_SKIP.has(k))):[]),...A.F.flatMap(f=>({"Patrimonio":["efe","ofa"],"Agresión":["ofa","les"],"Violencia de género o doméstica":["vgd","vpr","vgv"],"Menor":["cpa","cfm"],"Drogas":["ccu"],"Detenido":["det"],"Persona vulnerable":["vul","fam"]})[f]||[]),...base])].filter(k=>!seen.has(k)&&DIL.some(d=>d[0]==k)).slice(0,7);
  const ac=[...new Set((A.D?[...(A.best=="ACT"&&A.act&&TP[A.act.idx]?[TP[A.act.idx][1]]:[]),...A.D.tp]:[]).concat(SUGA.filter(([re])=>A.F.some(f=>re.test(f))||re.test(kindLabel(o))).flatMap(x=>x[1])))].map(tpIdx).filter(i=>i>=0&&String(i)!=V("TIPO")).slice(0,4),t=CUR.kind=="SIN"||/^AT/.test(o.kind)&&(o.t!="G"||o.fl.acc)?["cir","alc","doc","soa"]:[];
  return(CUR.den?"":`<label>Diligencias</label><div class="chips">${dl.map(k=>`<button data-idl="${k}">+ ${E(cap(DIL.find(d=>d[0]==k)[1].replace(/^Diligencia (de |sobre )/,"").replace(/ \(.*/,"")))}</button>`).join("")||'<span class="note">Ya están las habituales.</span>'}</div>`)+
  `<label>Actas y denuncias con estos datos</label><div class="chips">${ac.map(i=>`<button data-iac="${i}">+ ${E(TP[i][1].replace(/ \(.*/,""))}</button>`).join("")}<button data-iden="1">+ Denuncia</button><button data-imed="1">+ Otra acta…</button></div>`}
